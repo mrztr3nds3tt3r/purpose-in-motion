@@ -700,3 +700,56 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
  .image-experiences .experience-card-description{font-size:10px}
  .image-experiences .experience-card-link{font-size:6.5px}
 }
+
+
+/* Seamless image tiles: remove purple panels and show each full image */
+.image-experiences{
+  background:transparent!important;
+  align-items:start;
+}
+.image-experiences .experience-card{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  color:inherit;
+}
+.image-experiences .experience-card:hover,
+.image-experiences .experience-card:focus-visible{
+  transform:translateY(-3px);
+  border:0!important;
+  box-shadow:none!important;
+}
+.image-experiences .experience-card-media{
+  width:100%;
+  height:auto!important;
+  aspect-ratio:4 / 3;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+}
+.image-experiences .experience-card-media:after{display:none!important}
+.image-experiences .experience-card-media img{
+  width:100%;
+  height:100%;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+  filter:drop-shadow(0 7px 16px rgba(30,20,28,.08));
+}
+.image-experiences .experience-card-copy{
+  background:transparent!important;
+  padding:16px 4px 8px!important;
+}
+.image-experiences .experience-card-top{color:#9a7650!important}
+.image-experiences .experience-card-copy strong{color:#342832!important}
+.image-experiences .experience-card-description{color:#5e5059!important}
+.image-experiences .experience-card-link{color:#987044!important}
+@media(max-width:640px){
+  .image-experiences{gap:18px 13px!important}
+  .image-experiences .experience-card-media{aspect-ratio:1 / 1!important}
+  .image-experiences .experience-card-copy{padding:12px 2px 6px!important}
+  .image-experiences .experience-card-description{font-size:10.5px!important}
+}
