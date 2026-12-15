@@ -1119,3 +1119,55 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 @media(max-width:370px){
   .nav-logo{height:76px!important}
 }
+
+
+/* Keep navigation first, with the complete PM signature and faith quote beneath it. */
+.floating-header{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  padding:10px 14px 12px!important;
+}
+.floating-header .floating-nav{order:0!important}
+.floating-header .header-branding{
+  order:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,520px)!important;
+  max-width:520px!important;
+  gap:2px!important;
+  margin:0 auto!important;
+}
+.floating-header .nav-logo{
+  display:block!important;
+  width:100%!important;
+  max-width:520px!important;
+  height:auto!important;
+  max-height:112px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.floating-header .nav-faith-quote{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  flex:none!important;
+  padding:3px 5px 1px!important;
+  color:#d8c3b1!important;
+  text-align:center!important;
+  font:italic 500 clamp(14px,1.35vw,17px)/1.35 "Playfair Display",serif!important;
+}
+@media(max-width:760px){
+  .floating-header{gap:7px!important;padding:8px 8px 10px!important}
+  .floating-header .header-branding{width:100%!important;max-width:440px!important}
+  .floating-header .nav-logo{width:100%!important;max-width:440px!important;max-height:92px!important}
+  .floating-header .nav-faith-quote{font-size:14px!important;line-height:1.3!important}
+}
+@media(max-width:370px){
+  .floating-header .nav-logo{max-height:78px!important}
+  .floating-header .nav-faith-quote{font-size:13px!important}
+}
