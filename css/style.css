@@ -1342,3 +1342,22 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 .floating-header .nav-faith-quote{display:block!important;order:1!important;width:100%!important;margin:0!important;padding:1px 5px 0!important;color:#d66b9c!important;text-align:center!important;font:italic 500 clamp(15px,1.5vw,19px)/1.25 "Playfair Display",serif!important}
 .site-shell{padding-top:74px!important}
 @media(max-width:760px){.floating-header{gap:2px!important;padding:6px 8px 8px!important}.floating-header .floating-nav{justify-content:flex-start!important}.floating-header .nav-faith-quote{font-size:14px!important;line-height:1.2!important}.site-shell{padding-top:80px!important}}
+
+
+/* One shared YouTube destination beneath the three separate Daily Faith resources. */
+.daily-faith-youtube{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px auto 0;padding:22px 18px;text-align:center;border:1px solid rgba(200,163,106,.38);background:rgba(200,163,106,.07)}
+.daily-faith-youtube p{margin:0;color:#ead9bd;font-size:12px;line-height:1.7}
+.daily-faith-youtube .button{margin:0}
+
+/* Champagne contrast for every action and label in Verified Ministry Links. */
+.ministry-links-section .verified-note,
+.ministry-links-section .verified-note strong,
+.ministry-links-section .verified-link-label,
+.ministry-links-section .verified-link-card strong,
+.ministry-links-section .verified-link-action,
+.ministry-links-section .copy-handle{color:#ead9bd!important;opacity:1!important;-webkit-text-fill-color:#ead9bd!important}
+.ministry-links-section .verified-link-card{background:#211820!important;border-color:rgba(234,217,189,.42)!important;color:#ead9bd!important}
+.ministry-links-section .verified-link-card:hover{border-color:#ead9bd!important}
+.ministry-links-section .copy-handle{background:#352630!important;border-color:rgba(234,217,189,.55)!important;font-weight:700!important}
+.ministry-links-section .verified-note{background:#2a2026!important;border-left-color:#ead9bd!important}
+.ministry-links-section .verified-note strong{font-weight:700!important}
