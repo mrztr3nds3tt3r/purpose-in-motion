@@ -1334,6 +1334,11 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 }
 
 
-/* Faith statement returned to the top of the homepage, outside the navigation. */
-.top-faith-quote{width:100%;padding:10px 20px 2px;text-align:center;color:#d66b9c;font:italic 500 clamp(17px,2vw,23px)/1.4 "Playfair Display",serif;letter-spacing:.1px;background:transparent}
-@media(max-width:760px){.top-faith-quote{padding:8px 16px 0;font-size:17px}}
+
+
+/* Faith quote sits inside the floating navigation panel; tighten the space below it. */
+.floating-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;padding:7px 12px 9px!important}
+.floating-header .floating-nav{order:0!important;flex:0 0 auto!important;justify-content:center!important}
+.floating-header .nav-faith-quote{display:block!important;order:1!important;width:100%!important;margin:0!important;padding:1px 5px 0!important;color:#d66b9c!important;text-align:center!important;font:italic 500 clamp(15px,1.5vw,19px)/1.25 "Playfair Display",serif!important}
+.site-shell{padding-top:74px!important}
+@media(max-width:760px){.floating-header{gap:2px!important;padding:6px 8px 8px!important}.floating-header .floating-nav{justify-content:flex-start!important}.floating-header .nav-faith-quote{font-size:14px!important;line-height:1.2!important}.site-shell{padding-top:80px!important}}
