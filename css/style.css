@@ -1171,3 +1171,52 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .floating-header .nav-logo{max-height:78px!important}
   .floating-header .nav-faith-quote{font-size:13px!important}
 }
+
+
+/* Final header arrangement: logo only, spanning the same full width as navigation. */
+.floating-header{
+  width:100%!important;
+  align-items:stretch!important;
+  gap:8px!important;
+}
+.floating-header .floating-nav{
+  width:100%!important;
+  max-width:none!important;
+}
+.floating-header .header-branding{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.floating-header .nav-logo{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:88px!important;
+  max-height:none!important;
+  object-fit:fill!important;
+  object-position:center!important;
+}
+.floating-header .nav-faith-quote{display:none!important}
+.footer-quote{
+  display:block!important;
+  width:100%!important;
+  margin:0 auto 8px!important;
+  color:#987caf!important;
+  font:italic 500 clamp(17px,2vw,23px)/1.4 "Playfair Display",serif!important;
+  text-align:center!important;
+  letter-spacing:.1px!important;
+}
+@media(max-width:760px){
+  .floating-header{gap:6px!important}
+  .floating-header .nav-logo{
+    width:100%!important;
+    height:76px!important;
+  }
+  .footer-quote{font-size:17px!important}
+}
+@media(max-width:370px){
+  .floating-header .nav-logo{height:68px!important}
+}
