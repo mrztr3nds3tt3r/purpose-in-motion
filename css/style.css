@@ -385,7 +385,7 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 .image-feature-top,.image-feature-copy small{color:#e3c49d!important}
 .image-feature-copy strong{color:#fff3e9!important;font-size:clamp(27px,3vw,39px)!important}
 .image-feature-copy>span{color:#e0d2d0!important}
-.image-faith{background-image:radial-gradient(ellipse at 50% 32%,rgba(132,36,63,.75),transparent 42%),linear-gradient(90deg,#0a080c,#32101d 50%,#0a080c)!important}
+.image-faith{background-image:linear-gradient(180deg,rgba(7,5,8,.08),rgba(7,5,8,.28) 42%,rgba(7,5,8,.88) 100%),url('../daily-faith.png')!important;background-position:center;background-size:cover;background-repeat:no-repeat;filter:saturate(.88) brightness(.92)}
 .image-prayer,.image-journal,.image-purpose,.image-unlocked,.image-market{filter:saturate(.55) brightness(.68)}
 @media(max-width:760px){
  .topbar,.floating-header{padding:12px 5%!important}
