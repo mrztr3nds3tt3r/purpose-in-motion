@@ -1487,3 +1487,12 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
     flex-basis:44px!important;
   }
 }
+
+
+/* Homepage experience descriptions: soft italic contrast beneath the titles */
+.image-experiences .experience-card-description{
+  color:#d2bea8!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  text-shadow:0 1px 7px rgba(210,190,168,.12)!important;
+}
