@@ -402,3 +402,58 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
  .main-nav a,.floating-nav a{background:#21151d!important;color:#f1e8e1!important}
  .main-nav a:hover,.floating-nav a:hover{background:#69213e!important}
 }
+
+
+/* BREATH. BELIEVE. BECOME. — personal welcome and scripture anchors */
+.breath-welcome{
+ position:relative;display:grid;grid-template-columns:.78fr 1.22fr;align-items:center;gap:9%;
+ padding:82px 11%;overflow:hidden;
+ background:radial-gradient(ellipse at 18% 52%,rgba(114,29,58,.28),transparent 42%),linear-gradient(115deg,#0c090d,#171018 58%,#100c11);
+ border-top:1px solid rgba(201,164,119,.16);border-bottom:1px solid rgba(201,164,119,.16)
+}
+.breath-orb{position:relative;width:min(29vw,300px);aspect-ratio:1;display:grid;place-items:center;margin:auto}
+.breath-orb:before,.breath-orb:after,.breath-orb span,.breath-orb i{
+ content:"";position:absolute;border-radius:50%;border:1px solid rgba(218,183,139,.5)
+}
+.breath-orb:before{inset:0;box-shadow:0 0 75px rgba(126,31,60,.22),inset 0 0 45px rgba(126,31,60,.12)}
+.breath-orb:after{inset:17%;border-color:rgba(218,183,139,.32)}
+.breath-orb span{inset:31%;background:radial-gradient(circle at 40% 35%,rgba(194,86,106,.48),rgba(49,15,31,.24) 70%);box-shadow:0 0 55px rgba(153,42,77,.25);animation:breathPulse 6s ease-in-out infinite}
+.breath-orb i{inset:-12%;border-style:dashed;border-color:rgba(218,183,139,.19)}
+@keyframes breathPulse{0%,100%{transform:scale(.86);opacity:.72}50%{transform:scale(1.08);opacity:1}}
+.breath-copy{max-width:560px}
+.breath-in{font:italic 500 clamp(28px,3.6vw,46px)/1.1 "Playfair Display",serif;color:#f1e6dc;margin:19px 0 0}
+.breath-in span,.breath-copy h2 span{color:var(--gold)}
+.breath-copy h2{font:500 clamp(52px,6vw,76px)/1 "Playfair Display",serif;color:#f6eee7;margin:6px 0 22px}
+.breath-quote{font:italic 500 clamp(19px,2vw,25px)/1.45 "Playfair Display",serif;color:#dfbd9d;margin:0 0 13px}
+.breath-support{max-width:440px;color:#bcaeb3;font-size:13px;line-height:1.85;margin-bottom:21px}
+.breath-copy .text-link{display:inline-block;border-bottom:1px solid rgba(201,164,119,.4);padding-bottom:7px}
+.scripture-anchor{padding:86px 9%;background:#100d11}
+.scripture-heading{max-width:660px;margin:0 auto 38px;text-align:center}
+.scripture-heading h2{font-size:clamp(32px,4vw,48px);color:#f1e8e1;margin:14px 0}
+.scripture-heading>p{color:#b8a9ae;font-size:13px}
+.scripture-pair{display:grid;grid-template-columns:1fr 1fr;gap:17px;max-width:1120px;margin:auto}
+.scripture-card{position:relative;min-height:330px;padding:31px 34px 28px;border:1px solid rgba(201,164,119,.3);background:radial-gradient(ellipse at 100% 0%,rgba(113,29,57,.26),transparent 52%),linear-gradient(145deg,#1d131b,#120e13);overflow:hidden}
+.scripture-card:after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,164,119,.1);pointer-events:none}
+.scripture-number{font-size:8px;letter-spacing:2px;color:#d5ae84;font-weight:700}
+.scripture-mark{font:100px/.8 "Playfair Display",serif;color:rgba(201,164,119,.22);margin:24px 0 5px}
+.scripture-card blockquote{position:relative;z-index:1;margin:0 0 22px;color:#f0e6df;font:500 clamp(18px,2vw,23px)/1.55 "Playfair Display",serif}
+.scripture-card>strong{display:block;color:#d9b58f;font-size:10px;letter-spacing:1px}
+.scripture-foot{display:block;margin-top:18px;padding-top:14px;border-top:1px solid #49313b;color:#b9a8ad;font:italic 13px "Playfair Display",serif}
+.pin-reminder{max-width:1120px;margin:18px auto 0;padding:23px 26px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;background:#181119;border:1px solid #49313b}
+.pin-icon{width:43px;height:43px;border:1px solid rgba(201,164,119,.5);border-radius:50%;display:grid;place-items:center;color:#dfbd9d;font-size:24px}
+.pin-reminder small{display:block;color:#c9a477;font-size:8px;letter-spacing:1.7px;margin-bottom:5px}
+.pin-reminder strong{display:block;color:#f1e8e1;font:500 23px "Playfair Display",serif}
+.pin-reminder p{margin:4px 0 0;color:#b8a9ae;font-size:11px;line-height:1.7}
+.pin-reminder>a{color:#e6c49e;text-decoration:none;font-size:10px;white-space:nowrap}
+@media(max-width:760px){
+ .breath-welcome{grid-template-columns:1fr;padding:58px 8% 62px;gap:26px;text-align:center}
+ .breath-orb{width:190px;grid-row:1}
+ .breath-copy{margin:auto}
+ .breath-support{margin-left:auto;margin-right:auto}
+ .scripture-anchor{padding:62px 7%}
+ .scripture-pair{grid-template-columns:1fr;gap:12px}
+ .scripture-card{min-height:0;padding:26px 25px}
+ .scripture-card blockquote{font-size:20px}
+ .pin-reminder{grid-template-columns:auto 1fr;padding:19px;gap:13px}
+ .pin-reminder>a{grid-column:2;white-space:normal}
+}
