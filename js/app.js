@@ -21,6 +21,42 @@
  const reveal=$("revealReflection");reveal?.addEventListener("click",()=>{const note=$("reflectionText"),open=note.hidden;note.hidden=!open;reveal.innerHTML=open?'Close reflection <span>−</span>':'Reveal a reflection <span>＋</span>'});
  const step=$("homeStepCheck");step?.addEventListener("change",()=>{const progress=$("stepProgress"),label=$("stepCheckLabel");if(progress)progress.style.width=step.checked?"100%":"0%";if(label)label.textContent=step.checked?"One step at a time. Well done.":"I took one step today"});
 
+
+ // Verified ministry links: copy the displayed official handle.
+ document.querySelectorAll("[data-copy-text]").forEach(button=>button.addEventListener("click",async e=>{e.preventDefault();e.stopPropagation();const value=button.dataset.copyText;try{await navigator.clipboard.writeText(value);toast("Copied "+value)}catch{toast("Copy isn't available in this browser.")}}));
+ // Personal praise reports and prayer notes stay in this browser on this device.
+ if($("praiseForm")){
+  const praiseKey="pim-personal-praise-notes-v1";
+  let notes=read(praiseKey,[]);if(!Array.isArray(notes))notes=[];
+  const list=$("praiseNotesList"),count=$("praiseCount"),status=$("praiseSaveStatus");
+  const persist=()=>{const ok=write(praiseKey,notes);if(status)status.textContent=ok?"Saved on this device only.":"Unable to save in this browser.";return ok};
+  const renderPraise=()=>{
+   list.replaceChildren();
+   if(count)count.textContent=notes.length+" "+(notes.length===1?"note":"notes");
+   if(!notes.length){const empty=document.createElement("p");empty.className="praise-empty";empty.textContent="Your personal prayer requests and praise reports will appear here.";list.append(empty);return}
+   notes.forEach(note=>{
+    const article=document.createElement("article");article.className="praise-note-item"+(note.answered?" is-answered":"");
+    const top=document.createElement("div");top.className="praise-note-top";
+    const type=document.createElement("strong");type.textContent=note.type;
+    const date=document.createElement("small");date.textContent=note.date;
+    top.append(type,date);
+    const body=document.createElement("p");body.textContent=note.text;
+    const actions=document.createElement("div");actions.className="praise-note-actions";
+    if(note.type==="Prayer Request"){
+     const answered=document.createElement("button");answered.type="button";answered.textContent=note.answered?"Marked answered ✓":"Mark answered";answered.addEventListener("click",()=>{note.answered=!note.answered;persist();renderPraise();toast(note.answered?"Marked as answered.":"Moved back to prayer list.")});actions.append(answered);
+    }else{const celebrated=document.createElement("span");celebrated.textContent="A moment worth celebrating";actions.append(celebrated)}
+    const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>{notes=notes.filter(item=>item.id!==note.id);persist();renderPraise()});actions.append(remove);
+    article.append(top,body,actions);list.append(article);
+   });
+  };
+  $("praiseForm").addEventListener("submit",e=>{
+   e.preventDefault();const textValue=$("praiseText").value.trim();if(!textValue)return;
+   notes.unshift({id:Date.now().toString()+"-"+Math.random().toString(36).slice(2,7),type:$("praiseType").value,text:textValue,date:new Date().toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}),answered:false});
+   if(persist()){$("praiseText").value="";renderPraise();toast("Your personal note is saved.")}else{notes.shift()}
+  });
+  renderPraise();
+ }
+
  // Prayer board
  const prayerIds=["monthWord","scriptureOne","scriptureTwo","monthSong","monthGoals","monthPrayer"];
  if($("prayerForm")){
