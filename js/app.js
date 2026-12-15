@@ -15,6 +15,12 @@
  const target=nextStudy();
  function tick(){const left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);[["countDays",days],["countHours",hours],["countMinutes",mins],["countSeconds",secs]].forEach(([id,n])=>{const el=$(id);if(el)el.textContent=String(n).padStart(2,"0")});const when=$("countdownWhen");if(when)when.textContent=target.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric"})+" · 7:00 PM ET";const label=$("countdownLabel");if(label)label.textContent="NEXT BIBLE STUDY · "+target.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long"}).toUpperCase()+" · 7 PM ET"}
  if($("countDays")){tick();setInterval(tick,1000)}
+
+ // Interactive feature previews on the homepage
+ document.querySelectorAll(".word-options button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".word-options button").forEach(b=>b.classList.remove("selected"));button.classList.add("selected");const word=$("homeWord");if(word)word.textContent=button.dataset.word}));
+ const reveal=$("revealReflection");reveal?.addEventListener("click",()=>{const note=$("reflectionText"),open=note.hidden;note.hidden=!open;reveal.innerHTML=open?'Close reflection <span>−</span>':'Reveal a reflection <span>＋</span>'});
+ const step=$("homeStepCheck");step?.addEventListener("change",()=>{const progress=$("stepProgress"),label=$("stepCheckLabel");if(progress)progress.style.width=step.checked?"100%":"0%";if(label)label.textContent=step.checked?"One step at a time. Well done.":"I took one step today"});
+
  // Prayer board
  const prayerIds=["monthWord","scriptureOne","scriptureTwo","monthSong","monthGoals","monthPrayer"];
  if($("prayerForm")){
