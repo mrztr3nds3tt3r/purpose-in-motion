@@ -932,3 +932,13 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   letter-spacing:.1px!important;
   text-shadow:none!important;
 }
+
+
+/* Center the final preview tile when the mobile grid leaves it on its own row */
+@media(max-width:640px){
+  .image-experiences .experience-card:last-child{
+    grid-column:1 / -1!important;
+    width:min(100%,260px)!important;
+    justify-self:center!important;
+  }
+}
