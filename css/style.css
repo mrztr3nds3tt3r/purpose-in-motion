@@ -963,9 +963,9 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 }
 .nav-logo{
   display:block;
-  width:76px;
+  width:92px;
   height:auto;
-  max-height:94px;
+  max-height:116px;
   object-fit:contain;
   object-position:center;
 }
@@ -1010,9 +1010,9 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 .site-shell{padding-top:190px!important}
 .footer-logo{
   display:block;
-  width:92px;
+  width:108px;
   height:auto;
-  max-height:118px;
+  max-height:138px;
   object-fit:contain;
   object-position:center;
   flex:0 0 auto;
@@ -1028,7 +1028,7 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
     gap:5px!important;
     border-radius:10px!important;
   }
-  .nav-logo{width:61px;max-height:76px}
+  .nav-logo{width:78px;max-height:100px}
   .nav-faith-quote{
     font-size:13px!important;
     line-height:1.2!important;
@@ -1043,13 +1043,13 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
     font-size:9px!important;
     padding:7px 10px!important;
   }
-  .site-shell{padding-top:166px!important}
-  .footer-logo{width:76px;max-height:98px}
+  .site-shell{padding-top:188px!important}
+  .footer-logo{width:96px;max-height:124px}
   .footer-brand{gap:10px!important}
 }
 @media(max-width:370px){
-  .nav-logo{width:54px;max-height:68px}
+  .nav-logo{width:68px;max-height:88px}
   .floating-nav{gap:4px!important}
   .floating-nav a{font-size:8px!important;padding:6px 8px!important}
-  .site-shell{padding-top:155px!important}
+  .site-shell{padding-top:174px!important}
 }
