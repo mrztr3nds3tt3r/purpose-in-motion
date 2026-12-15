@@ -873,3 +873,13 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   font-weight:700!important;
   text-shadow:0 1px 8px rgba(234,216,192,.12)!important;
 }
+
+
+/* Bright, readable captions beneath each homepage experience tile */
+.image-experiences .experience-card-description,
+.image-experiences .experience-card-copy .experience-card-description{
+  color:#f0dfc9!important;
+  opacity:1!important;
+  font-weight:600!important;
+  text-shadow:0 1px 8px rgba(240,223,201,.14)!important;
+}
