@@ -93,12 +93,12 @@ html{scroll-padding-top:105px}.floating-header{position:fixed;z-index:100;top:14
 .image-feature-copy small{font-size:7px;letter-spacing:1.8px;font-weight:700;color:#ead5b8;margin-bottom:9px}
 .image-feature-copy strong{font:500 clamp(27px,3vw,39px)/1.04 "Playfair Display",serif;letter-spacing:-.5px;text-shadow:0 2px 16px rgba(0,0,0,.2)}
 .image-feature-copy>span{margin-top:10px;font-size:10px;line-height:1.6;color:rgba(255,250,244,.88);max-width:270px}
-.image-faith{grid-row:span 2;background-image:url('https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1100&q=85');background-position:center}
+.image-faith{grid-row:span 2;background-image:url('https://images.squarespace-cdn.com/content/v1/66db7d5e2f8589614ddd6a3b/c07b3632-b870-4dee-a67d-54d500036f51/Beach.jpg?format=1500w');background-position:center}
 .image-prayer{background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=85');background-position:center 44%}
 .image-journal{background-image:url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=85');background-position:center 48%}
 .image-purpose{background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85');background-position:center}
-.image-unlocked{background-image:url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85');background-position:center}
-.image-market{background-image:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85');background-position:center}
+.image-unlocked{background-image:url('https://storage.canalblog.com/76/64/1510523/116285075.jpg');background-position:center}
+.image-market{background-image:url('https://assets.tractorjunction.com/tractor-junction/assets/images/web-story-slides/organic-fruit-farming-in-india-tj-slide-1713951167.webp');background-position:center}
 @media(max-width:1050px){.image-experiences{padding-left:6%;padding-right:6%;grid-template-columns:1fr 1fr;grid-auto-rows:285px}.image-faith{grid-row:auto}}
 @media(max-width:760px){.image-experiences{padding:10px 7% 56px;grid-template-columns:1fr 1fr;grid-auto-rows:235px;gap:11px}.image-faith{grid-column:span 2;min-height:275px}.image-feature{padding:16px 15px}.image-feature:after{inset:7px}.image-feature-copy strong{font-size:clamp(22px,6vw,31px)}.image-feature-copy>span{font-size:8px}.image-feature-copy small{font-size:6px;letter-spacing:1.3px}.image-feature-top{font-size:7px}.image-feature-arrow{width:28px;height:28px;font-size:14px}}
 @media(max-width:390px){.image-experiences{grid-auto-rows:220px}.image-faith{min-height:255px}.image-feature{padding:13px 12px}.image-feature-copy strong{font-size:21px}}
