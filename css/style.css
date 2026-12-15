@@ -152,3 +152,77 @@ body{background:#261638;color:var(--ink)}
 @media(max-width:760px){
   .floating-nav a{background:#f0e8f2}
 }
+
+
+/* Purpose in Motion — bold noir / crimson dark mode */
+:root{
+ --plum:#100b10; --plum-2:#1b1119; --wine:#8f173d; --wine-light:#c12b5d;
+ --gold:#c99a72; --gold-light:#efd0b4; --cream:#f2e7df; --paper:#171117;
+ --ink:#f1e8e3; --muted:#b6a5ad; --line:#392631; --sage:#9e667d;
+ --shadow:0 18px 50px rgba(0,0,0,.38);
+}
+html,body{background:#0c090d!important;color:#f1e8e3}
+.site-shell{background:#100b10!important;color:#f1e8e3}
+.topbar,.floating-header{background:rgba(15,10,15,.94)!important;border-color:#482433!important;color:#f1e8e3}
+.brand,.footer-brand,.main-nav a,.top-cta,.floating-nav a{color:#f1e8e3}
+.brand-mark{color:#efd0b4;border-color:#a96b72}
+.brand-copy small,.footer-brand small{color:#b99aa8}
+.floating-nav a:hover,.floating-nav a:focus-visible{background:#3a1728;color:#fff}
+.hero,.purpose-panel{background:linear-gradient(125deg,#09070a 0%,#210d18 58%,#3a1023 100%)!important;color:#fff5ef}
+.hero-intro,.hero-note,.purpose-message p{color:#d8c3ca}
+.footer{background:#080609!important}
+.welcome-strip,.journal-section,.community-section,.experience-intro,.image-experiences{background:#100b10!important;color:#f1e8e3}
+.feature-section{background:#171018!important}
+.purpose-section{background:#120b12!important}
+.closing-cta{background:#21121b!important;color:#f1e8e3}
+.welcome-strip p,.experience-intro>p,.section-heading>p,.workspace-intro>p,.journal-copy>p{color:#b6a5ad}
+.welcome-strip h2 em,.journal-copy h3 em,.purpose-message h3 em,.closing-cta h2 em{color:#d18a9d}
+.section-kicker,.eyebrow,.eyebrow-line{color:#d4a17e}
+.rhythm-card,.prayer-form,.journal-form,.praise-notes-card,.community-card,.detail-card,.verified-link-card{
+ background:#1d141c!important;color:#f1e8e3!important;border-color:#482b38!important
+}
+.prayer-card,.study-card,.replay-card,.vip-card,.market-card{background:#21151f!important}
+.rhythm-card p,.community-card p,.verified-link-label,.praise-note-top small{color:#c2afb8}
+.rhythm-card h3,.community-card h3,.form-heading h3,.answered-head strong,.praise-list-heading strong{color:#f4e8e2}
+label,.praise-form label{color:#ead9d3}
+input,textarea,.praise-form select{background:#100b10!important;color:#f4e8e2!important;border-color:#593444!important}
+input::placeholder,textarea::placeholder{color:#9b8791}
+input:focus,textarea:focus{border-color:#c12b5d}
+.answer-list li,.entry-item,.goal-list li{color:#e0d0d6;border-color:#432a37}
+.privacy-note{border-color:#593444;color:#e3b3c1}
+.privacy-note small,.save-status,.schedule-note,.empty-state{color:#b6a5ad}
+.verified-note,.praise-private-note{background:#25151f!important;color:#cdbbc4!important;border-color:#bd315d}
+.praise-note-item{background:#21151f!important;border-color:#49303b!important}
+.praise-note-item.is-answered{background:#2a1c1c!important;border-color:#a77b5b!important}
+.button-light{background:#e8c6aa;color:#160d12}
+.button-dark,.icon-button{background:#8f173d;color:#fff}
+.top-cta{border-color:#593444}
+.top-cta span,.card-link span,.text-link span{color:#e3ad84}
+.welcome-strip h2,.section-heading h2,.experience-intro h2,.closing-cta h2{color:#f3e8e1}
+.big-number,.journal-quote{color:#754057}
+.workspace-intro h3,.journal-copy h3{color:#f1e8e3}
+.privacy-note strong{color:#f1e8e3}
+.form-footer,.answered-area,.saved-entries,.praise-list-heading{border-color:#49303b}
+.journal-tags span,.coming-soon{color:#e3b3c1;border-color:#593444}
+.image-feature{background-color:#160b12!important}
+.image-feature:before{background:linear-gradient(180deg,rgba(8,5,9,.22) 0%,rgba(10,5,10,.02) 28%,rgba(8,4,9,.88) 100%)}
+.image-feature-copy small,.image-feature-top{color:#f0c49f}
+.image-faith{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Cdefs%3E%3CradialGradient id='sky' cx='50%25' cy='48%25' r='70%25'%3E%3Cstop stop-color='%23b52b54'/%3E%3Cstop offset='.42' stop-color='%23511630'/%3E%3Cstop offset='1' stop-color='%2309060b'/%3E%3C/radialGradient%3E%3ClinearGradient id='glow' x2='0' y2='1'%3E%3Cstop stop-color='%23ed7890' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%2308060a' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='900' fill='url(%23sky)'/%3E%3Cpath d='M0 430 Q250 350 480 420 T1200 390 V900 H0Z' fill='url(%23glow)'/%3E%3Cpath d='M0 510h120v-100h70v100h85v-170h45v170h75v-120h65v120h80v-205h42v205h110v-130h70v130h80v-180h55v180h95v-110h55v110h88v-155h60v155h90v-90h60v90h80v390H0Z' fill='%230b080d' opacity='.8'/%3E%3Cg fill='%23060308'%3E%3Cpath d='M0 900V690q25-60 65-50 34 5 48 52l20 208zm130 0V700q25-66 65-58 42 8 55 65l22 193zm150 0V680q18-70 62-67 50 2 70 70l18 217zm160 0V670q30-78 80-65 45 10 62 77l12 218zm160 0V630q28-110 88-102 60 8 80 110v262zm170 0V680q20-72 66-68 48 4 65 74l15 214zm145 0V700q24-65 65-57 42 8 58 65l12 192zm145 0V690q25-65 68-58 40 8 55 65l12 203z'/%3E%3C/g%3E%3Cpath d='M600 535q-30-50-10-92 14-29 34-56 16 32 32 56 20 42-10 92l28 24v65H572v-65z' fill='%23030206'/%3E%3Cpath d='M570 548q-32-45-18-100l20-44 28 45q12 54-30 99m70 0q32-45 18-100l-20-44-28 45q-12 54 30 99' fill='%23030206'/%3E%3Cpath d='M580 518q20-35 40 0' fill='none' stroke='%23030206' stroke-width='9'/%3E%3Cpath d='M580 452l20-25 20 25-20 17z' fill='%23d8a77f'/%3E%3Cpath d='M0 820q200-45 390 0t410 0 400 0v80H0Z' fill='%23030206'/%3E%3C/svg%3E");
+ background-position:center 54%;background-size:cover;
+}
+.image-prayer,.image-journal,.image-purpose,.image-unlocked,.image-market{filter:saturate(.72) brightness(.72)}
+.bento-purpose,.bento-unlocked{background:#21101a!important;color:#fff}
+.bento-prayer,.bento-journal,.bento-market{background:#21151f!important}
+.bento-bottom h3,.faith-preview>strong,.purpose-preview>strong,.unlocked-preview>strong{color:#f4e8e2}
+.bento-bottom p,.faith-preview>small,.prayer-preview>p{color:#c8b6c0}
+.prayer-preview>strong,.market-preview>strong{color:#f0d8d0}
+.word-options button{background:#281923;border-color:#654050;color:#ead9d3}
+.word-options button.selected{background:#8f173d;border-color:#8f173d}
+.market-orbit button{background:#251720;border-color:#684456;color:#e7d7d1}
+.market-category-note{color:#c6b5bd}
+@media(max-width:760px){
+ .floating-nav a{background:#281923!important;color:#f1e8e3!important}
+ .floating-nav a:hover{background:#8f173d!important}
+ .image-experiences{background:#100b10!important}
+}
