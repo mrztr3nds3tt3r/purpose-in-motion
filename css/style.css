@@ -1366,3 +1366,42 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 /* Keep the private-notes reassurance readable on the dark Daily Faith card. */
 .praise-private-note p,
 .praise-private-note strong{color:#ead9bd!important;opacity:1!important;-webkit-text-fill-color:#ead9bd!important}
+
+
+/* Secondary-page navigation uses the cropped PM monogram with walking legs and heels. */
+.floating-header .header-branding{
+  display:flex!important;
+  width:100%!important;
+  max-width:190px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0 auto!important;
+}
+.floating-header .pm-logo-crop{
+  width:190px!important;
+  height:76px!important;
+  flex:0 0 190px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  background:transparent!important;
+}
+.floating-header .pm-logo-crop .nav-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:50% 26%!important;
+}
+@media(max-width:760px){
+  .floating-header .header-branding{max-width:128px!important}
+  .floating-header .pm-logo-crop{width:128px!important;height:58px!important;flex-basis:128px!important}
+}
+@media(max-width:390px){
+  .floating-header .header-branding{max-width:104px!important}
+  .floating-header .pm-logo-crop{width:104px!important;height:50px!important;flex-basis:104px!important}
+}
