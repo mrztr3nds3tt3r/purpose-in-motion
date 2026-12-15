@@ -922,3 +922,13 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
     line-height:1.25;
   }
 }
+
+
+/* Soft, understated styling for the faith quote in the navigation */
+.nav-faith-quote{
+  color:#d8c3b1!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  letter-spacing:.1px!important;
+  text-shadow:none!important;
+}
