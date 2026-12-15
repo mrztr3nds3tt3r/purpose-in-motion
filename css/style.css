@@ -883,3 +883,14 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   font-weight:600!important;
   text-shadow:0 1px 8px rgba(240,223,201,.14)!important;
 }
+
+
+/* Brighten the experience tile titles (Daily Faith, My Prayer Board, etc.) */
+.image-experiences .experience-card-copy strong,
+.image-experiences .experience-card-copy strong a,
+.image-experiences .experience-card-title{
+  color:#f0dfc9!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#f0dfc9!important;
+  text-shadow:0 1px 10px rgba(240,223,201,.18)!important;
+}
