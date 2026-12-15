@@ -1053,3 +1053,39 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .floating-nav a{font-size:8px!important;padding:6px 8px!important}
   .site-shell{padding-top:174px!important}
 }
+
+
+/* Wider signature mark: give the logo a horizontal frame and let it use the frame. */
+.nav-logo{
+  width:min(100%, 280px)!important;
+  height:76px!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.footer-quote{
+  color:var(--wine-light);
+  font:italic 500 clamp(17px,2vw,23px)/1.4 "Playfair Display",serif;
+  text-align:center;
+  letter-spacing:.1px;
+  max-width:100%;
+}
+.footer{
+  flex-wrap:wrap;
+  justify-content:center;
+  text-align:center;
+  gap:16px 28px;
+}
+@media(max-width:760px){
+  .nav-logo{
+    width:min(100%, 240px)!important;
+    height:66px!important;
+  }
+  .footer-quote{font-size:17px}
+}
+@media(max-width:370px){
+  .nav-logo{
+    width:min(100%, 220px)!important;
+    height:60px!important;
+  }
+}
