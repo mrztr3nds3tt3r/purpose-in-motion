@@ -1298,3 +1298,37 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .pm-logo-crop img{width:185px;height:88px}
   .hero-title-lockup h1{font-size:clamp(39px,11vw,48px)}
 }
+
+
+/* PM mark only: crop away the wording and tagline, keeping the full monogram and both heel/leg silhouettes. */
+.pm-logo-crop{
+  width:190px!important;
+  height:100px!important;
+  flex:0 0 190px!important;
+  overflow:hidden!important;
+  position:relative!important;
+  border:0!important;
+  background:transparent!important;
+}
+.pm-logo-crop img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:50% 26%!important;
+}
+@media(max-width:760px){
+  .pm-logo-crop{
+    width:128px!important;
+    height:68px!important;
+    flex-basis:128px!important;
+  }
+}
+@media(max-width:390px){
+  .pm-logo-crop{
+    width:104px!important;
+    height:56px!important;
+    flex-basis:104px!important;
+  }
+}
