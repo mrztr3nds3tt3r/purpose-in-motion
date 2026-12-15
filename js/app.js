@@ -1,92 +1,43 @@
 (() => {
-  const $ = (id) => document.getElementById(id);
-  const STORAGE = { prayer: "pim-prayer-board-v1", journal: "pim-study-journal-v1", goals: "pim-purpose-goals-v1" };
-  const safeRead = (key, fallback) => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } };
-  const safeWrite = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
-  const toast = (message) => { const node = $("toast"); if (!node) return; node.textContent = message; node.classList.add("show"); window.clearTimeout(toast.timer); toast.timer = window.setTimeout(() => node.classList.remove("show"), 2600); };
-  const today = new Date();
-  const dateString = (date) => { const y = date.getFullYear(); const m = String(date.getMonth()+1).padStart(2,"0"); const d = String(date.getDate()).padStart(2,"0"); return `${y}-${m}-${d}`; };
-
-  // Mobile navigation
-  const menuToggle = $("menuToggle"), mainNav = $("mainNav");
-  menuToggle?.addEventListener("click", () => { const open = mainNav.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", String(open)); menuToggle.textContent = open ? "×" : "☰"; });
-  mainNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => { mainNav.classList.remove("open"); menuToggle?.setAttribute("aria-expanded","false"); if(menuToggle) menuToggle.textContent = "☰"; }));
-
-  // Prayer board
-  const prayerFields = ["monthWord","scriptureOne","scriptureTwo","monthSong","monthGoals","monthPrayer"];
-  const prayerDefaults = Object.fromEntries(prayerFields.map(id => [id,""]));
-  let prayerData = safeRead(STORAGE.prayer, { ...prayerDefaults, answers: [] });
-  prayerData = { ...prayerDefaults, ...prayerData, answers: Array.isArray(prayerData.answers) ? prayerData.answers : [] };
-  $("monthHeading").textContent = `My Prayer Board · ${today.toLocaleDateString(undefined,{month:"long",year:"numeric"})}`;
-  prayerFields.forEach(id => { $(id).value = prayerData[id] || ""; $(id).addEventListener("input", () => savePrayer(false)); });
-  function renderAnswers() {
-    const list = $("answerList"); list.innerHTML = "";
-    prayerData.answers.forEach((item,index) => {
-      const li = document.createElement("li");
-      const check = document.createElement("input"); check.type = "checkbox"; check.checked = !!item.done; check.setAttribute("aria-label","Mark prayer as answered");
-      check.addEventListener("change", () => { prayerData.answers[index].done = check.checked; savePrayer(false); renderAnswers(); });
-      const text = document.createElement("span"); text.textContent = item.text; if(item.done) text.className = "done";
-      const remove = document.createElement("button"); remove.type="button"; remove.textContent="×"; remove.setAttribute("aria-label","Remove prayer note"); remove.style.cssText="margin-left:auto;border:0;background:none;color:#9b8d95;cursor:pointer;font-size:17px"; remove.addEventListener("click",()=>{prayerData.answers.splice(index,1);savePrayer(false);renderAnswers();});
-      li.append(check,text,remove); list.append(li);
-    });
-  }
-  function savePrayer(showMessage) {
-    prayerFields.forEach(id => prayerData[id] = $(id).value);
-    const ok = safeWrite(STORAGE.prayer, prayerData);
-    $("prayerSaveStatus").textContent = ok ? "Saved on this device." : "Unable to save. Check your browser storage settings.";
-    if(showMessage) toast(ok ? "Your prayer board is saved." : "Your browser could not save this board.");
-  }
-  $("addAnswer").addEventListener("click", () => {
-    const input = $("answerInput"), value = input.value.trim(); if(!value) return;
-    prayerData.answers.push({text:value,done:false}); input.value=""; savePrayer(false); renderAnswers(); toast("Added to your gratitude list.");
-  });
-  $("answerInput").addEventListener("keydown", e => { if(e.key==="Enter"){e.preventDefault();$("addAnswer").click();} });
-  $("prayerForm").addEventListener("submit", e => { e.preventDefault(); savePrayer(true); });
-  renderAnswers();
-
-  // Study journal
-  $("studyDate").value = dateString(today);
-  $("todayDate").textContent = today.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
-  let journal = safeRead(STORAGE.journal, []);
-  function renderJournal() {
-    const holder = $("savedEntries"); holder.innerHTML = "";
-    if(!journal.length){ holder.innerHTML = '<div class="empty-state">Your saved study notes will appear here.</div>'; return; }
-    [...journal].sort((a,b)=>b.date.localeCompare(a.date)).forEach(entry => {
-      const article = document.createElement("article"); article.className="entry-item";
-      const title = document.createElement("strong"); title.textContent = entry.topic || "Bible study reflection";
-      const meta = document.createElement("small"); meta.textContent = [entry.date,entry.scripture].filter(Boolean).join(" · ");
-      const body = document.createElement("p"); body.textContent = entry.takeaway || entry.action || "Reflection saved.";
-      const remove = document.createElement("button"); remove.type="button"; remove.textContent="Remove"; remove.style.cssText="margin-top:8px;border:0;background:none;color:#8b6276;padding:0;font:600 9px 'DM Sans';cursor:pointer";
-      remove.addEventListener("click",()=>{journal=journal.filter(item=>item.id!==entry.id);safeWrite(STORAGE.journal,journal);renderJournal();toast("Journal entry removed.");});
-      article.append(title,meta,body,remove); holder.append(article);
-    });
-  }
-  $("journalForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const entry = {id: (window.crypto?.randomUUID?.() || String(Date.now())),date:$("studyDate").value,topic:$("studyTopic").value.trim(),scripture:$("studyScripture").value.trim(),takeaway:$("studyTakeaway").value.trim(),action:$("studyAction").value.trim()};
-    if(!entry.topic && !entry.scripture && !entry.takeaway && !entry.action){toast("Add a note before saving.");return;}
-    journal.push(entry);
-    if(safeWrite(STORAGE.journal,journal)){renderJournal();$("studyTopic").value="";$("studyScripture").value="";$("studyTakeaway").value="";$("studyAction").value="";toast("Your study reflection is saved.");}
-    else {journal.pop();toast("Unable to save. Check your browser storage settings.");}
-  });
-  renderJournal();
-
-  // Weekly purpose action list
-  let goals = safeRead(STORAGE.goals, []);
-  function renderGoals(){
-    const list=$("goalList");list.innerHTML="";
-    goals.forEach((goal,index)=>{
-      const li=document.createElement("li");const check=document.createElement("input");check.type="checkbox";check.checked=!!goal.done;check.setAttribute("aria-label","Mark action complete");
-      check.addEventListener("change",()=>{goals[index].done=check.checked;safeWrite(STORAGE.goals,goals);renderGoals();});
-      const label=document.createElement("span");label.textContent=goal.text;if(goal.done)label.className="done";
-      const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>{goals.splice(index,1);safeWrite(STORAGE.goals,goals);renderGoals();});
-      li.append(check,label,remove);list.append(li);
-    });
-  }
-  $("goalForm").addEventListener("submit",e=>{
-    e.preventDefault();const input=$("goalInput"),value=input.value.trim();if(!value)return;
-    goals.push({text:value,done:false});input.value="";
-    if(safeWrite(STORAGE.goals,goals)){renderGoals();toast("Your next step has been added.");}else{goals.pop();toast("Unable to save this action.");}
-  });
-  renderGoals();
+ const $=id=>document.getElementById(id);
+ const STORE={prayer:"pim-prayer-board-v1",journal:"pim-study-journal-v1",goals:"pim-purpose-goals-v1"};
+ const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}};
+ const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+ const toast=message=>{const el=$("toast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2500)};
+ const today=new Date(), dateString=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return y+"-"+m+"-"+day};
+ const menu=$("menuToggle"),nav=$("mainNav");
+ menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰"});
+ nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");if(menu)menu.textContent="☰"}));
+ // Next Tuesday or Thursday at 7 PM in America/New_York. Resolve the timezone offset for DST-safe targeting.
+ const partsAt=(date,tz)=>Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date).filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
+ const zonedDate=(y,m,d,h,mi)=>{let guess=new Date(Date.UTC(y,m-1,d,h,mi));for(let i=0;i<3;i++){const p=partsAt(guess,"America/New_York");const represented=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);guess=new Date(guess.getTime()+(Date.UTC(y,m-1,d,h,mi)-represented));}return guess};
+ function nextStudy(){const now=new Date(),p=partsAt(now,"America/New_York"),weekdays={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},todayNum=weekdays[p.weekday];for(let add=0;add<8;add++){const day=(todayNum+add)%7;if(day!==2&&day!==4)continue;const local=new Date(Date.UTC(+p.year,+p.month-1,+p.day+add));const target=zonedDate(local.getUTCFullYear(),local.getUTCMonth()+1,local.getUTCDate(),19,0);if(target>now)return target;}return new Date(now.getTime()+86400000)}
+ const target=nextStudy();
+ function tick(){const left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);[["countDays",days],["countHours",hours],["countMinutes",mins],["countSeconds",secs]].forEach(([id,n])=>{const el=$(id);if(el)el.textContent=String(n).padStart(2,"0")});const when=$("countdownWhen");if(when)when.textContent=target.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric"})+" · 7:00 PM ET";const label=$("countdownLabel");if(label)label.textContent="NEXT BIBLE STUDY · "+target.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long"}).toUpperCase()+" · 7 PM ET"}
+ if($("countDays")){tick();setInterval(tick,1000)}
+ // Prayer board
+ const prayerIds=["monthWord","scriptureOne","scriptureTwo","monthSong","monthGoals","monthPrayer"];
+ if($("prayerForm")){
+  let data=read(STORE.prayer,{answers:[]});data={...Object.fromEntries(prayerIds.map(id=>[id,""])),...data,answers:Array.isArray(data.answers)?data.answers:[]};
+  const heading=$("monthHeading");if(heading)heading.textContent="My Prayer Board · "+today.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const save=show=>{prayerIds.forEach(id=>data[id]=$(id).value);const ok=write(STORE.prayer,data);const status=$("prayerSaveStatus");if(status)status.textContent=ok?"Saved on this device.":"Unable to save. Check browser storage.";if(show)toast(ok?"Your prayer board is saved.":"Your browser could not save this board.")};
+  prayerIds.forEach(id=>{const el=$(id);el.value=data[id]||"";el.addEventListener("input",()=>save(false))});
+  const render=()=>{const list=$("answerList");list.innerHTML="";data.answers.forEach((item,i)=>{const li=document.createElement("li"),check=document.createElement("input"),txt=document.createElement("span"),del=document.createElement("button");check.type="checkbox";check.checked=!!item.done;check.setAttribute("aria-label","Mark prayer as answered");check.addEventListener("change",()=>{data.answers[i].done=check.checked;save(false);render()});txt.textContent=item.text;if(item.done)txt.className="done";del.type="button";del.textContent="×";del.setAttribute("aria-label","Remove prayer note");del.style.cssText="margin-left:auto;border:0;background:none;color:#9b8d95;cursor:pointer;font-size:17px";del.addEventListener("click",()=>{data.answers.splice(i,1);save(false);render()});li.append(check,txt,del);list.append(li)})};
+  $("addAnswer").addEventListener("click",()=>{const input=$("answerInput"),value=input.value.trim();if(!value)return;data.answers.push({text:value,done:false});input.value="";save(false);render();toast("Added to your gratitude list.")});
+  $("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addAnswer").click()}});
+  $("prayerForm").addEventListener("submit",e=>{e.preventDefault();save(true)});render();
+ }
+ // Study journal
+ if($("journalForm")){
+  $("studyDate").value=dateString(today);$("todayDate").textContent=today.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+  let entries=read(STORE.journal,[]);
+  const render=()=>{const holder=$("savedEntries");holder.innerHTML="";if(!entries.length){holder.innerHTML='<div class="empty-state">Your saved study notes will appear here.</div>';return}entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(entry=>{const article=document.createElement("article"),title=document.createElement("strong"),meta=document.createElement("small"),body=document.createElement("p"),remove=document.createElement("button");article.className="entry-item";title.textContent=entry.topic||"Bible study reflection";meta.textContent=[entry.date,entry.scripture].filter(Boolean).join(" · ");body.textContent=entry.takeaway||entry.action||"Reflection saved.";remove.type="button";remove.textContent="Remove";remove.style.cssText="margin-top:8px;border:0;background:none;color:#8b6276;padding:0;font:600 9px 'DM Sans';cursor:pointer";remove.addEventListener("click",()=>{entries=entries.filter(x=>x.id!==entry.id);write(STORE.journal,entries);render();toast("Journal entry removed.")});article.append(title,meta,body,remove);holder.append(article)})};
+  $("journalForm").addEventListener("submit",e=>{e.preventDefault();const entry={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:$("studyDate").value,topic:$("studyTopic").value.trim(),scripture:$("studyScripture").value.trim(),takeaway:$("studyTakeaway").value.trim(),action:$("studyAction").value.trim()};if(!entry.topic&&!entry.scripture&&!entry.takeaway&&!entry.action){toast("Add a note before saving.");return}entries.push(entry);if(write(STORE.journal,entries)){render();["studyTopic","studyScripture","studyTakeaway","studyAction"].forEach(id=>$(id).value="");toast("Your study reflection is saved.")}else{entries.pop();toast("Unable to save this entry.")}});render();
+ }
+ // Weekly action list
+ if($("goalForm")){
+  let goals=read(STORE.goals,[]);
+  const render=()=>{const list=$("goalList");list.innerHTML="";goals.forEach((goal,i)=>{const li=document.createElement("li"),check=document.createElement("input"),label=document.createElement("span"),remove=document.createElement("button");check.type="checkbox";check.checked=!!goal.done;check.setAttribute("aria-label","Mark action complete");check.addEventListener("change",()=>{goals[i].done=check.checked;write(STORE.goals,goals);render()});label.textContent=goal.text;if(goal.done)label.className="done";remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>{goals.splice(i,1);write(STORE.goals,goals);render()});li.append(check,label,remove);list.append(li)})};
+  $("goalForm").addEventListener("submit",e=>{e.preventDefault();const input=$("goalInput"),value=input.value.trim();if(!value)return;goals.push({text:value,done:false});input.value="";if(write(STORE.goals,goals)){render();toast("Your next step has been added.")}else{goals.pop();toast("Unable to save this action.")}});render();
+ }
 })();
