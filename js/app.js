@@ -16,6 +16,17 @@
  function tick(){const left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);[["countDays",days],["countHours",hours],["countMinutes",mins],["countSeconds",secs]].forEach(([id,n])=>{const el=$(id);if(el)el.textContent=String(n).padStart(2,"0")});const when=$("countdownWhen");if(when)when.textContent=target.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric"})+" · 7:00 PM ET";const label=$("countdownLabel");if(label)label.textContent="NEXT BIBLE STUDY · "+target.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long"}).toUpperCase()+" · 7 PM ET"}
  if($("countDays")){tick();setInterval(tick,1000)}
 
+
+ // Each preview tile is a full-surface link. Inner controls remain independently interactive.
+ document.querySelectorAll("[data-card-link]").forEach(card=>{
+  const go=()=>{window.location.href=card.dataset.cardLink};
+  card.addEventListener("click",event=>{if(event.target.closest("a,button,input,label,select,textarea"))return;go()});
+  card.addEventListener("keydown",event=>{if(event.target!==card)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();go()}});
+ });
+ $("faithResetButton")?.addEventListener("click",()=>{const note=$("faithResetText");if(note)note.textContent="Breathe in. Release what you can't carry. Take the next step with peace.";const button=$("faithResetButton");if(button)button.textContent="A moment for you ✓"});
+ $("unlockPromptButton")?.addEventListener("click",()=>{const prompt=$("unlockPrompt");if(prompt)prompt.textContent="What is one thing you can do this week that aligns with the person you're becoming?";const button=$("unlockPromptButton");if(button)button.textContent="Reflect on this ↗"});
+ document.querySelectorAll("[data-market]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-market]").forEach(b=>b.classList.toggle("active",b===button));const note=$("marketCategoryNote");if(note)note.textContent=button.dataset.market+" — discover and support the gifts within the sisterhood."}));
+
  // Interactive feature previews on the homepage
  document.querySelectorAll(".word-options button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".word-options button").forEach(b=>b.classList.remove("selected"));button.classList.add("selected");const word=$("homeWord");if(word)word.textContent=button.dataset.word}));
  const reveal=$("revealReflection");reveal?.addEventListener("click",()=>{const note=$("reflectionText"),open=note.hidden;note.hidden=!open;reveal.innerHTML=open?'Close reflection <span>−</span>':'Reveal a reflection <span>＋</span>'});
