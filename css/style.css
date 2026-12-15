@@ -1089,3 +1089,33 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
     height:60px!important;
   }
 }
+
+
+/* Final top signature mark: use a wide banner crop so the logo fills its header area. */
+.header-branding{
+  width:100%!important;
+  max-width:520px!important;
+  margin-inline:auto!important;
+}
+.nav-logo{
+  display:block!important;
+  width:100%!important;
+  max-width:520px!important;
+  height:104px!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
+@media(max-width:760px){
+  .header-branding{max-width:440px!important}
+  .nav-logo{
+    width:100%!important;
+    max-width:440px!important;
+    height:86px!important;
+    object-fit:cover!important;
+    object-position:center 48%!important;
+  }
+}
+@media(max-width:370px){
+  .nav-logo{height:76px!important}
+}
