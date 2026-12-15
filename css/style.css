@@ -788,3 +788,78 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   color:#68431f!important;
   text-decoration-color:#68431f;
 }
+
+
+/* Corrective pass: equal image sizing and fully visible gold captions */
+.image-experiences{
+  grid-auto-rows:auto!important;
+  align-items:start!important;
+}
+.image-experiences .experience-card{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  align-self:start!important;
+}
+.image-experiences .experience-card-media{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4 / 3!important;
+  overflow:hidden!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  flex:none!important;
+}
+.image-experiences .experience-card-media img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.image-experiences .experience-card-copy{
+  display:flex!important;
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+  padding:15px 4px 10px!important;
+  background:transparent!important;
+}
+.image-experiences .experience-card-description{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+  color:#c8a36a!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+  font-weight:600!important;
+  margin:9px 0 0!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.image-experiences .experience-card-link,
+.image-experiences .experience-card-link b{
+  color:#e0bd86!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-weight:800!important;
+}
+@media(max-width:640px){
+  .image-experiences .experience-card-media{aspect-ratio:4 / 3!important}
+  .image-experiences .experience-card-copy{padding:12px 2px 9px!important}
+  .image-experiences .experience-card-description{font-size:11px!important;line-height:1.55!important}
+}
