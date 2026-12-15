@@ -753,3 +753,38 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .image-experiences .experience-card-copy{padding:12px 2px 6px!important}
   .image-experiences .experience-card-description{font-size:10.5px!important}
 }
+
+
+/* Final image-tile polish: match the clean Daily Faith artwork treatment */
+.image-experiences .experience-card-media,
+.image-experiences .experience-card-media img,
+.image-experiences .experience-card-art{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.image-experiences .experience-card-media img{
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.image-experiences .experience-card-description{
+  color:#a77a43!important;
+  font-weight:500;
+  text-shadow:none!important;
+}
+.image-experiences .experience-card-link{
+  color:#8b5b28!important;
+  font-weight:800!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(139,91,40,.55);
+  text-underline-offset:4px;
+  text-shadow:none!important;
+}
+.image-experiences .experience-card-link b{
+  color:#8b5b28!important;
+}
+.image-experiences .experience-card:focus-visible .experience-card-link,
+.image-experiences .experience-card:hover .experience-card-link{
+  color:#68431f!important;
+  text-decoration-color:#68431f;
+}
