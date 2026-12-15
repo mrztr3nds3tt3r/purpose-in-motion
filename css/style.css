@@ -1258,3 +1258,43 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 .footer-quote{
   color:#d66b9c!important;
 }
+
+
+/* Place only the PM heels-and-legs mark beside the existing homepage title. */
+.floating-header .header-branding{display:none!important}
+.hero-title-lockup{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin:22px 0 20px;
+}
+.hero-title-lockup h1{margin:0!important}
+.pm-logo-crop{
+  width:112px;
+  height:126px;
+  flex:0 0 112px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+.pm-logo-crop img{
+  display:block;
+  width:245px;
+  height:126px;
+  max-width:none;
+  object-fit:cover;
+  object-position:left center;
+}
+@media(max-width:760px){
+  .hero-title-lockup{gap:12px;margin:19px 0}
+  .pm-logo-crop{width:82px;height:100px;flex-basis:82px}
+  .pm-logo-crop img{width:205px;height:100px}
+}
+@media(max-width:390px){
+  .hero-title-lockup{gap:8px}
+  .pm-logo-crop{width:68px;height:88px;flex-basis:68px}
+  .pm-logo-crop img{width:185px;height:88px}
+  .hero-title-lockup h1{font-size:clamp(39px,11vw,48px)}
+}
