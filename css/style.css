@@ -863,3 +863,13 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .image-experiences .experience-card-copy{padding:12px 2px 9px!important}
   .image-experiences .experience-card-description{font-size:11px!important;line-height:1.55!important}
 }
+
+
+/* Countdown labels: brighten the words beneath each number for clear contrast */
+.countdown-clock small,
+.countdown-clock div small{
+  color:#ead8c0!important;
+  opacity:1!important;
+  font-weight:700!important;
+  text-shadow:0 1px 8px rgba(234,216,192,.12)!important;
+}
