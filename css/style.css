@@ -1465,3 +1465,25 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .floating-header .brand-copy{display:flex!important}
   .floating-header .floating-nav{width:100%!important;justify-content:flex-start!important}
 }
+
+
+/* Final PM header crop: show only the monogram and walking legs/shoes, never the tagline below. */
+.floating-header .header-pm-mark{
+  width:56px!important;
+  height:38px!important;
+  flex:0 0 56px!important;
+  overflow:hidden!important;
+}
+.floating-header .header-pm-mark img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:50% 0%!important;
+}
+@media(max-width:760px){
+  .floating-header .header-pm-mark{
+    width:44px!important;
+    height:31px!important;
+    flex-basis:44px!important;
+  }
+}
