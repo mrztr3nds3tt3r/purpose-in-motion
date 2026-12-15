@@ -54,3 +54,27 @@ html{scroll-padding-top:105px}.floating-header{position:fixed;z-index:100;top:14
 .praise-note-actions button{padding:0;border:0;background:none;color:var(--wine);font:700 9px "DM Sans",sans-serif;cursor:pointer}
 .praise-note-actions span{font-size:9px;color:#8b785b}
 @media(max-width:600px){.verified-links-grid{grid-template-columns:1fr}.verified-note{display:block}.verified-note strong{display:block;margin-bottom:4px}.praise-notes-card{padding:19px}.praise-form-footer{align-items:flex-start;flex-direction:column}.praise-form-footer .button{width:100%}}
+
+/* Homepage: make each bento preview an inviting, interactive destination */
+.bento-card[data-card-link]{cursor:pointer;isolation:isolate}
+.bento-card[data-card-link]:focus-visible{outline:3px solid var(--gold);outline-offset:4px;box-shadow:0 0 0 7px rgba(198,167,125,.16)}
+.bento-card[data-card-link] .bento-bottom{pointer-events:none}
+.bento-card[data-card-link] .bento-bottom .round-arrow{pointer-events:auto}
+.bento-card[data-card-link]:after{content:"OPEN EXPERIENCE ↗";position:absolute;right:22px;top:52px;font-size:7px;letter-spacing:1.5px;font-weight:700;color:rgba(99,57,79,.58);opacity:0;transform:translateY(4px);transition:.2s;pointer-events:none}
+.bento-purpose[data-card-link]:after,.bento-unlocked[data-card-link]:after{color:#e5c69b}
+.bento-card[data-card-link]:hover:after,.bento-card[data-card-link]:focus-visible:after{opacity:1;transform:translateY(0)}
+.mini-action{display:inline-flex;align-items:center;gap:14px;margin-top:15px;padding:9px 12px;border:1px solid rgba(99,57,79,.3);border-radius:30px;background:rgba(255,255,255,.35);color:#61475a;font:700 8px "DM Sans",sans-serif;letter-spacing:.3px;cursor:pointer;transition:background .2s,transform .2s}
+.mini-action:hover{background:#fff;transform:translateY(-2px)}
+.mini-action span{font-size:13px;color:var(--gold)}
+.mini-action-light{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#f4e8e0}
+.mini-action-light:hover{background:rgba(255,255,255,.18)}
+.unlock-prompt{max-width:250px;margin:10px 0 0;color:#e4d8df;font:italic 11px/1.5 "Playfair Display",serif}
+.market-orbit button{position:absolute;border:1px solid #d2c7b8;padding:6px 8px;border-radius:20px;background:#f8f5ef;color:#77685f;font:600 6px "DM Sans",sans-serif;letter-spacing:1px;cursor:pointer;transition:.2s}
+.market-orbit button:nth-child(1){left:0;top:0}
+.market-orbit button:nth-child(2){right:0;top:5px}
+.market-orbit button:nth-child(3){left:25px;bottom:0}
+.market-orbit button.active,.market-orbit button:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.market-category-note{display:block;max-width:230px;margin:-5px auto 8px;text-align:center;color:#766b66;font-size:8px;line-height:1.45}
+.bento-faith .faith-preview{padding-left:3px}
+.bento-faith .faith-pulse{margin-top:3px}
+@media(max-width:760px){.bento-card[data-card-link]:after{right:14px;top:43px;font-size:6px}.mini-action{font-size:7px;padding:7px 9px;margin-top:10px}.unlock-prompt{font-size:9px}.market-category-note{font-size:7px}}
