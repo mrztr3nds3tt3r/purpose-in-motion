@@ -1496,3 +1496,13 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   font-weight:400!important;
   text-shadow:0 1px 7px rgba(210,190,168,.12)!important;
 }
+
+/* Featured stylist demonstration card on the community resources page. */
+.crown-demo-promo{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:#211713;color:#f8f3ee;padding:0;overflow:hidden}
+.crown-promo-image{min-height:360px;background:linear-gradient(0deg,rgba(22,17,16,.12),rgba(22,17,16,.12)),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85') center 35%/cover}
+.crown-promo-copy{align-self:center;padding:55px 9%}
+.crown-promo-copy h2{font:500 clamp(34px,4vw,49px)/1.1 "Playfair Display",serif;margin:13px 0 17px}
+.crown-promo-copy h2 em{color:#d4a348}
+.crown-promo-copy p{max-width:490px;color:#d6c8bc;font-size:12px;line-height:1.9}
+.crown-promo-copy .button{margin-top:10px}
+@media(max-width:650px){.crown-demo-promo{grid-template-columns:1fr}.crown-promo-image{min-height:260px}.crown-promo-copy{padding:38px 8%}}
