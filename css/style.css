@@ -1405,3 +1405,63 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .floating-header .header-branding{max-width:104px!important}
   .floating-header .pm-logo-crop{width:104px!important;height:50px!important;flex-basis:104px!important}
 }
+
+
+/* Compact top-left PM mark only; preserve the original header and navigation layout. */
+.floating-header{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:16px!important;
+  padding:8px 12px 8px 14px!important;
+  min-height:64px!important;
+}
+.floating-header .brand{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:auto!important;
+  margin:0!important;
+}
+.floating-header .header-pm-mark{
+  display:block!important;
+  position:relative!important;
+  width:62px!important;
+  height:48px!important;
+  flex:0 0 62px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.floating-header .header-pm-mark img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:50% 26%!important;
+}
+.floating-header .brand-copy{display:flex!important}
+.floating-header .header-branding{display:none!important}
+.floating-header .floating-nav{
+  width:auto!important;
+  flex:1 1 auto!important;
+  justify-content:flex-end!important;
+  gap:4px!important;
+}
+.floating-header .floating-nav a{flex:0 0 auto!important}
+@media(max-width:760px){
+  .floating-header{
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:center!important;
+    gap:5px!important;
+    padding:7px 8px 9px!important;
+  }
+  .floating-header .brand{gap:8px!important}
+  .floating-header .header-pm-mark{width:46px!important;height:36px!important;flex-basis:46px!important}
+  .floating-header .brand-copy{display:flex!important}
+  .floating-header .floating-nav{width:100%!important;justify-content:flex-start!important}
+}
