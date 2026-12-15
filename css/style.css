@@ -226,3 +226,36 @@ input:focus,textarea:focus{border-color:#c12b5d}
  .floating-nav a:hover{background:#8f173d!important}
  .image-experiences{background:#100b10!important}
 }
+
+
+/* Brand hierarchy: tagline first, presenter second, experience name as hero */
+.hero-tagline{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 12px;border:1px solid rgba(201,154,114,.55);color:#efd0b4;font-size:9px;font-weight:700;letter-spacing:2.5px}
+.hero h1{font-size:clamp(54px,6vw,84px);line-height:.98;letter-spacing:-2.4px}
+.brand-copy{gap:3px}
+.brand-copy small,.footer-brand small{order:0;color:#d6a88d;font-size:8px;letter-spacing:1.8px}
+.brand-copy strong,.footer-brand strong{order:1}
+.footer-brand>div{gap:3px}
+
+/* Connect: architectural sanctuary light, no people and no cropped figures */
+.image-faith{
+ background-color:#10070b!important;
+ background-image:
+  radial-gradient(ellipse 38% 42% at 50% 34%,rgba(205,56,71,.52) 0%,rgba(125,20,42,.28) 44%,transparent 75%),
+  linear-gradient(90deg,transparent 0%,rgba(6,4,7,.92) 8%,transparent 19%,transparent 81%,rgba(6,4,7,.92) 92%,transparent 100%),
+  linear-gradient(180deg,rgba(6,4,8,.2) 0%,rgba(30,5,15,.12) 42%,#080609 100%),
+  repeating-linear-gradient(90deg,#10080d 0 7%,#1d0b13 7.3% 8%,#0b080b 8.4% 15%);
+ background-size:100% 100%;
+ background-position:center;
+}
+.image-faith:before{
+ background:
+  radial-gradient(ellipse 32% 40% at 50% 39%,rgba(222,91,92,.16),transparent 72%),
+  linear-gradient(180deg,rgba(5,3,6,.04) 0%,rgba(5,3,6,.14) 52%,rgba(5,3,6,.84) 100%);
+}
+.image-faith:after{border-color:rgba(226,170,139,.42)}
+.image-faith .image-feature-copy strong{text-shadow:0 3px 22px rgba(0,0,0,.8)}
+@media(max-width:760px){
+ .hero-tagline{font-size:8px;letter-spacing:2px;margin-bottom:14px}
+ .hero h1{font-size:clamp(47px,11vw,68px)}
+ .image-faith{background-position:center;background-size:100% 100%}
+}
