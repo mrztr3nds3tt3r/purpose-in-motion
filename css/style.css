@@ -1220,3 +1220,41 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 @media(max-width:370px){
   .floating-header .nav-logo{height:68px!important}
 }
+
+
+/* Logo refinement: enlarge the original artwork without stretching or cropping it. */
+.floating-header .header-branding{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:none!important;
+}
+.floating-header .nav-logo{
+  display:block!important;
+  width:min(100%, 300px)!important;
+  height:auto!important;
+  max-width:300px!important;
+  max-height:120px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:760px){
+  .floating-header .nav-logo{
+    width:min(100%, 280px)!important;
+    max-width:280px!important;
+    height:auto!important;
+    max-height:110px!important;
+  }
+}
+@media(max-width:370px){
+  .floating-header .nav-logo{
+    width:min(100%, 250px)!important;
+    max-width:250px!important;
+    max-height:100px!important;
+  }
+}
+/* Pink footer faith statement */
+.footer-quote{
+  color:#d66b9c!important;
+}
