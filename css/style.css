@@ -1523,3 +1523,34 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 @keyframes pathwayDots{to{width:1.2em}}
 @media(max-width:600px){.pathway-content{min-height:72vh;padding:28px 12px}.pathway-light{height:105px;width:92vw}.pathway-words{gap:13px;letter-spacing:.2em}.pathway-subtitle{max-width:280px;line-height:1.7}.pathway-title{letter-spacing:.045em}}
 @media(prefers-reduced-motion:reduce){.pathway-intro *{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+
+
+/* Homepage page-to-page transition: a quiet sequence of steps forward */
+.next-step-transition{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 72%,rgba(200,163,106,.13),transparent 35%),rgba(24,15,31,.97);
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .42s ease,visibility .42s ease;
+}
+.next-step-transition.is-active{opacity:1;visibility:visible;pointer-events:all}
+.next-step-inner{display:flex;flex-direction:column;align-items:center;gap:24px;color:#ead9bd}
+.next-step-trail{position:relative;width:126px;height:112px}
+.next-step-trail:before{
+ content:"";position:absolute;left:50%;top:8px;width:1px;height:96px;
+ background:linear-gradient(to bottom,transparent,rgba(234,217,189,.58),transparent);
+ transform:rotate(34deg);transform-origin:center;
+}
+.next-step-mark{position:absolute;width:18px;height:27px;border:1px solid rgba(234,217,189,.8);border-radius:60% 60% 48% 48%;opacity:0;transform:translateY(13px) rotate(28deg) scale(.7);box-shadow:0 0 18px rgba(234,217,189,.22)}
+.next-step-mark:before,.next-step-mark:after{content:"";position:absolute;top:-5px;width:5px;height:7px;border:1px solid rgba(234,217,189,.75);border-radius:50%}
+.next-step-mark:before{left:1px}.next-step-mark:after{right:1px;top:-3px}
+.next-step-mark:nth-child(1){left:18px;bottom:7px;animation:nextStepAppear .55s .05s ease forwards}
+.next-step-mark:nth-child(2){left:54px;bottom:39px;animation:nextStepAppear .55s .32s ease forwards}
+.next-step-mark:nth-child(3){left:88px;bottom:72px;animation:nextStepAppear .55s .59s ease forwards}
+.next-step-caption{font:500 10px "DM Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#ead9bd;opacity:0;animation:nextStepCaption .5s .42s ease forwards}
+@keyframes nextStepAppear{to{opacity:1;transform:translateY(0) rotate(28deg) scale(1)}}
+@keyframes nextStepCaption{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .next-step-transition,.next-step-mark,.next-step-caption{animation:none!important;transition:none!important}
+ .next-step-mark{opacity:1;transform:none}
+ .next-step-caption{opacity:1}
+}
