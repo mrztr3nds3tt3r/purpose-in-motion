@@ -1705,6 +1705,20 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .image-experiences .experience-card-description{font-size:12px!important;line-height:1.55!important;margin-top:7px!important}
   .image-experiences .experience-card-link{font-size:8px!important;letter-spacing:.8px!important;margin-top:13px!important}
 }
+/* Preserve the complete artwork and lettering in the Study Journal tile. */
+.image-experiences .experience-card:nth-child(2) .experience-card-media{
+  background:#211820!important;
+}
+.image-experiences .experience-card:nth-child(2) .experience-card-media img{
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  filter:none!important;
+}
+.image-experiences .experience-card:nth-child(2):hover .experience-card-media img,
+.image-experiences .experience-card:nth-child(2):focus-visible .experience-card-media img{
+  transform:scale(1.015)!important;
+}
 @media(prefers-reduced-motion:reduce){
   .image-experiences .experience-card,
   .image-experiences .experience-card-media img{transition:none!important}
