@@ -93,4 +93,18 @@
   const render=()=>{const list=$("goalList");list.innerHTML="";goals.forEach((goal,i)=>{const li=document.createElement("li"),check=document.createElement("input"),label=document.createElement("span"),remove=document.createElement("button");check.type="checkbox";check.checked=!!goal.done;check.setAttribute("aria-label","Mark action complete");check.addEventListener("change",()=>{goals[i].done=check.checked;write(STORE.goals,goals);render()});label.textContent=goal.text;if(goal.done)label.className="done";remove.type="button";remove.textContent="Remove";remove.addEventListener("click",()=>{goals.splice(i,1);write(STORE.goals,goals);render()});li.append(check,label,remove);list.append(li)})};
   $("goalForm").addEventListener("submit",e=>{e.preventDefault();const input=$("goalInput"),value=input.value.trim();if(!value)return;goals.push({text:value,done:false});input.value="";if(write(STORE.goals,goals)){render();toast("Your next step has been added.")}else{goals.pop();toast("Unable to save this action.")}});render();
  }
+
+ // First-arrival pathway welcome. Once dismissed, it stays dismissed on this browser.
+ const pathway=$("pathwayIntro");
+ if(pathway){
+  let seen=false;
+  try{seen=localStorage.getItem("pim-pathway-welcomed-v1")==="yes"}catch{}
+  if(seen){pathway.remove()}
+  else{
+   try{localStorage.setItem("pim-pathway-welcomed-v1","yes")}catch{}
+   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   window.setTimeout(()=>{pathway.classList.add("is-leaving");window.setTimeout(()=>pathway.remove(),950)},reduced?900:5100);
+  }
+ }
+
 })();
