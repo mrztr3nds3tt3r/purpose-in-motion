@@ -1496,3 +1496,30 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   font-weight:400!important;
   text-shadow:0 1px 7px rgba(210,190,168,.12)!important;
 }
+
+
+/* Purpose in Motion: first-arrival spiritual pathway */
+.pathway-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 78%,rgba(104,75,124,.26),transparent 42%),linear-gradient(155deg,#100d15 0%,#211522 48%,#100d15 100%);color:#f8efe5;opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease}
+.pathway-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.pathway-atmosphere{position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 82%,rgba(200,163,106,.13),transparent 28%);animation:pathwayGlow 5s ease both}
+.pathway-content{position:relative;z-index:1;width:min(92vw,700px);min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 16px}
+.pathway-compass{width:42px;height:42px;border:1px solid rgba(234,217,189,.55);border-radius:50%;display:grid;place-items:center;margin-bottom:24px;opacity:0;animation:pathwayReveal .7s .15s ease forwards}
+.pathway-compass span{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:17px solid #ead9bd;transform:rotate(28deg);filter:drop-shadow(0 0 8px rgba(234,217,189,.55))}
+.pathway-breathe{margin:0;color:#e8d9c5;font:italic 500 clamp(18px,2.6vw,23px) "Playfair Display",serif;letter-spacing:.04em;opacity:0;animation:pathwayReveal .8s .45s ease forwards}
+.pathway-ellipsis{display:inline-block;overflow:hidden;vertical-align:bottom;width:0;animation:pathwayDots 1.2s 1s steps(4,end) forwards}
+.pathway-light{width:min(78vw,520px);height:125px;margin:5px 0 0;filter:drop-shadow(0 0 12px rgba(234,217,189,.65))}
+.pathway-light svg{width:100%;height:100%;overflow:visible}
+.pathway-light path{fill:none;stroke:#ead9bd;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:pathwayDraw 1.9s .65s ease-in-out forwards}
+.pathway-words{display:flex;gap:clamp(13px,4vw,38px);margin:0 0 20px;font-size:clamp(9px,1.4vw,12px);letter-spacing:.28em;color:#d7bd98}
+.pathway-words span{opacity:0;transform:translateY(10px);animation:pathwayReveal .65s ease forwards}
+.pathway-words span:nth-child(1){animation-delay:1.65s}.pathway-words span:nth-child(2){animation-delay:2.05s}.pathway-words span:nth-child(3){animation-delay:2.45s}
+.pathway-title{margin:0;font:500 clamp(29px,6vw,54px)/1.15 "Playfair Display",serif;letter-spacing:.09em;color:#fff8ef;opacity:0;animation:pathwayReveal .9s 2.8s ease forwards}
+.pathway-title em{display:block;margin-top:5px;color:#d9b982;font-style:normal;font-size:.82em;letter-spacing:.2em}
+.pathway-subtitle{margin:18px 0 0;color:#cbbfca;font:italic 14px "Playfair Display",serif;letter-spacing:.025em;opacity:0;animation:pathwayReveal .8s 3.35s ease forwards}
+.pathway-welcome{margin:24px 0 0;color:#ead9bd;font:500 10px "DM Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:pathwayReveal .8s 3.85s ease forwards}
+@keyframes pathwayReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes pathwayDraw{to{stroke-dashoffset:0}}
+@keyframes pathwayGlow{0%{opacity:0}45%{opacity:1}100%{opacity:.8}}
+@keyframes pathwayDots{to{width:1.2em}}
+@media(max-width:600px){.pathway-content{min-height:72vh;padding:28px 12px}.pathway-light{height:105px;width:92vw}.pathway-words{gap:13px;letter-spacing:.2em}.pathway-subtitle{max-width:280px;line-height:1.7}.pathway-title{letter-spacing:.045em}}
+@media(prefers-reduced-motion:reduce){.pathway-intro *{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
