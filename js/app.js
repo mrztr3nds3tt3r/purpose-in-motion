@@ -107,4 +107,33 @@
   }
  }
 
+
+ // On the homepage, give local page links a brief "next step" transition.
+ if(document.querySelector(".image-experiences") && document.getElementById("home")){
+  let navigating=false;
+  document.addEventListener("click",event=>{
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const link=event.target.closest("a[href]");
+   if(!link||link.target==="_blank"||link.hasAttribute("download"))return;
+   let destination;
+   try{destination=new URL(link.href,window.location.href)}catch{return}
+   if(destination.origin!==window.location.origin||destination.pathname===window.location.pathname||!destination.pathname.endsWith(".html"))return;
+   if(navigating)return;
+   event.preventDefault();
+   navigating=true;
+   let overlay=document.getElementById("nextStepTransition");
+   if(!overlay){
+    overlay=document.createElement("div");
+    overlay.className="next-step-transition";
+    overlay.id="nextStepTransition";
+    overlay.setAttribute("aria-hidden","true");
+    overlay.innerHTML='<div class="next-step-inner"><div class="next-step-trail" aria-hidden="true"><span class="next-step-mark"></span><span class="next-step-mark"></span><span class="next-step-mark"></span></div><span class="next-step-caption">ONE STEP FORWARD</span></div>';
+    document.body.append(overlay);
+   }
+   overlay.classList.add("is-active");
+   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   window.setTimeout(()=>window.location.assign(destination.href),reduced?80:1050);
+  },true);
+ }
+
 })();
