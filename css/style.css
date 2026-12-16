@@ -1723,3 +1723,51 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .image-experiences .experience-card,
   .image-experiences .experience-card-media img{transition:none!important}
 }
+
+
+/* Homepage quote: a quiet pause between the welcome and the experience gallery. */
+.trust-quote-section{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:13px!important;
+  padding:54px 8% 58px!important;
+  text-align:center!important;
+  background:linear-gradient(135deg,#211725 0%,#302035 52%,#211725 100%)!important;
+  border-top:1px solid rgba(234,217,189,.16)!important;
+  border-bottom:1px solid rgba(234,217,189,.16)!important;
+}
+.trust-quote-kicker{
+  color:#d9b982!important;
+  font:700 9px/1.4 "DM Sans",sans-serif!important;
+  letter-spacing:2.6px!important;
+}
+.trust-quote-section blockquote{
+  max-width:780px!important;
+  margin:0!important;
+  color:#ead9bd!important;
+  font:italic 500 clamp(23px,3.4vw,38px)/1.35 "Playfair Display",serif!important;
+  text-wrap:balance;
+}
+.trust-quote-rule{
+  display:block!important;
+  width:42px!important;
+  height:1px!important;
+  margin-top:5px!important;
+  background:#c8a36a!important;
+  opacity:.8!important;
+}
+.image-experiences .experience-card-description{
+  color:#d9b982!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:12px!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  line-height:1.65!important;
+  text-shadow:none!important;
+}
+@media(max-width:600px){
+  .trust-quote-section{padding:42px 7% 46px!important;gap:11px!important}
+  .trust-quote-section blockquote{font-size:25px!important;line-height:1.4!important}
+}
