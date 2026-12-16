@@ -1804,3 +1804,31 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
 .next-step-mark.shoe-boot{background-position:51% 41%!important;left:66px!important;bottom:55px!important;transform:scaleX(-1) rotate(8deg)!important}
 .next-step-mark.shoe-sneaker{background-position:94% 44%!important;left:122px!important;bottom:103px!important;transform:rotate(-8deg)!important}
 .next-step-mark.shoe-cutout svg{display:none!important}
+
+
+/* Correct the logo-shoe sprite windows so each complete shoe fits inside its mark. */
+.next-step-trail{width:205px!important;height:166px!important}
+.next-step-mark.shoe-cutout{
+  background-size:559% auto!important;
+  background-repeat:no-repeat!important;
+  filter:drop-shadow(0 0 8px rgba(234,217,189,.38))!important;
+  transform-origin:center!important;
+}
+.next-step-mark.shoe-heel{
+  width:64px!important;height:55px!important;
+  left:5px!important;bottom:4px!important;
+  background-position:16% 49%!important;
+  transform:none!important;
+}
+.next-step-mark.shoe-boot{
+  width:65px!important;height:60px!important;
+  left:72px!important;bottom:56px!important;
+  background-position:51% 48%!important;
+  transform:none!important;
+}
+.next-step-mark.shoe-sneaker{
+  width:73px!important;height:45px!important;
+  left:139px!important;bottom:112px!important;
+  background-position:93% 50%!important;
+  transform:none!important;
+}
