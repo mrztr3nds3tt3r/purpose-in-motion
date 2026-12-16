@@ -94,14 +94,14 @@
   $("goalForm").addEventListener("submit",e=>{e.preventDefault();const input=$("goalInput"),value=input.value.trim();if(!value)return;goals.push({text:value,done:false});input.value="";if(write(STORE.goals,goals)){render();toast("Your next step has been added.")}else{goals.pop();toast("Unable to save this action.")}});render();
  }
 
- // First-arrival pathway welcome. Once dismissed, it stays dismissed on this browser.
+ // First-arrival pathway welcome. Remember only for this tab session.
  const pathway=$("pathwayIntro");
  if(pathway){
   let seen=false;
-  try{seen=localStorage.getItem("pim-pathway-welcomed-v1")==="yes"}catch{}
+  try{seen=sessionStorage.getItem("pim-pathway-welcomed-v1")==="yes"}catch{}
   if(seen){pathway.remove()}
   else{
-   try{localStorage.setItem("pim-pathway-welcomed-v1","yes")}catch{}
+   try{sessionStorage.setItem("pim-pathway-welcomed-v1","yes")}catch{}
    const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    window.setTimeout(()=>{pathway.classList.add("is-leaving");window.setTimeout(()=>pathway.remove(),950)},reduced?900:5100);
   }
