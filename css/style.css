@@ -1771,3 +1771,20 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   .trust-quote-section{padding:42px 7% 46px!important;gap:11px!important}
   .trust-quote-section blockquote{font-size:25px!important;line-height:1.4!important}
 }
+
+
+/* Final homepage color pass: rose-pink quote and clearly champagne-gold card descriptions. */
+.trust-quote-section blockquote{
+  color:#e88ab3!important;
+  -webkit-text-fill-color:#e88ab3!important;
+}
+.image-experiences .experience-card .experience-card-copy .experience-card-description{
+  color:#e8c78e!important;
+  -webkit-text-fill-color:#e8c78e!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:12px!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  line-height:1.65!important;
+  text-shadow:0 0 10px rgba(232,199,142,.12)!important;
+}
