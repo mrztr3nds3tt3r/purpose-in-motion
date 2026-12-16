@@ -1540,12 +1540,12 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
  background:linear-gradient(to bottom,transparent,rgba(234,217,189,.58),transparent);
  transform:rotate(34deg);transform-origin:center;
 }
-.next-step-mark{position:absolute;width:18px;height:27px;border:1px solid rgba(234,217,189,.8);border-radius:60% 60% 48% 48%;opacity:0;transform:translateY(13px) rotate(28deg) scale(.7);box-shadow:0 0 18px rgba(234,217,189,.22)}
-.next-step-mark:before,.next-step-mark:after{content:"";position:absolute;top:-5px;width:5px;height:7px;border:1px solid rgba(234,217,189,.75);border-radius:50%}
-.next-step-mark:before{left:1px}.next-step-mark:after{right:1px;top:-3px}
-.next-step-mark:nth-child(1){left:18px;bottom:7px;animation:nextStepAppear .55s .05s ease forwards}
-.next-step-mark:nth-child(2){left:54px;bottom:39px;animation:nextStepAppear .55s .32s ease forwards}
-.next-step-mark:nth-child(3){left:88px;bottom:72px;animation:nextStepAppear .55s .59s ease forwards}
+.next-step-mark{position:absolute;width:25px;height:38px;opacity:0;transform:translateY(13px) rotate(28deg) scale(.7);filter:drop-shadow(0 0 9px rgba(234,217,189,.24))}
+.next-step-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.next-step-mark svg path{fill:#ead9bd;opacity:.92}
+.next-step-mark:nth-child(1){left:15px;bottom:5px;animation:nextStepAppear .55s .05s ease forwards}
+.next-step-mark:nth-child(2){left:53px;bottom:38px;animation:nextStepAppear .55s .32s ease forwards}
+.next-step-mark:nth-child(3){left:91px;bottom:71px;animation:nextStepAppear .55s .59s ease forwards}
 .next-step-caption{font:500 10px "DM Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#ead9bd;opacity:0;animation:nextStepCaption .5s .42s ease forwards}
 @keyframes nextStepAppear{to{opacity:1;transform:translateY(0) rotate(28deg) scale(1)}}
 @keyframes nextStepCaption{to{opacity:1}}
