@@ -1788,3 +1788,19 @@ input:focus,textarea:focus{border-color:var(--gold)!important}
   line-height:1.65!important;
   text-shadow:0 0 10px rgba(232,199,142,.12)!important;
 }
+
+
+/* Brand the page transition with the three actual shoes from the Purpose in Motion logo. */
+.next-step-trail{width:190px!important;height:150px!important}
+.next-step-trail:before{left:50%!important;top:8px!important;height:132px!important;transform:rotate(34deg)!important}
+.next-step-mark.shoe-cutout{
+  width:62px!important;height:40px!important;
+  background-image:url('../purpose-in-motion-logo.png')!important;
+  background-repeat:no-repeat!important;background-size:559% auto!important;
+  border-radius:0!important;filter:drop-shadow(0 0 8px rgba(234,217,189,.38))!important;
+  opacity:1!important;transform-origin:center!important;
+}
+.next-step-mark.shoe-heel{background-position:14% 43%!important;left:10px!important;bottom:7px!important;transform:rotate(-9deg)!important}
+.next-step-mark.shoe-boot{background-position:51% 41%!important;left:66px!important;bottom:55px!important;transform:scaleX(-1) rotate(8deg)!important}
+.next-step-mark.shoe-sneaker{background-position:94% 44%!important;left:122px!important;bottom:103px!important;transform:rotate(-8deg)!important}
+.next-step-mark.shoe-cutout svg{display:none!important}
